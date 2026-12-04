@@ -1,3 +1,55 @@
 from django.db import models
+import uuid
+from django.contrib.auth.models import User
 
-# Create your models here.
+class Profile(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    photo = models.TextField(blank=True, null=True)
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
+
+    def __str__(self):
+        return f"Perfil de {self.user.username}"
+
+class Notification(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    type = models.TextField()
+    date = models.DateField()
+    id_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="notifications")
+
+    def __str__(self):
+        return f"Notificación {self.type} - {self.id_user.username}"
+
+class Activity(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    name = models.TextField()
+    description = models.TextField()
+    photo = models.TextField(blank=True, null=True)
+    performance = models.JSONField(default=dict, blank=True)
+
+    def __str__(self):
+        return self.name
+
+class Calendar(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    date = models.DateField()
+    meta = models.JSONField(default=dict, blank=True)
+
+    id_calender = models.ForeignKey(
+        "self", on_delete=models.SET_NULL, null=True, related_name="sub_calendars" 
+    )
+
+    id_activity = models.ForeignKey(Activity, on_delete=models.CASCADE, related_name="calendars")
+    id_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="calendars")
+
+    def __str__(self):
+        return f"Calendario {self.date} - {self.id_user.username}"
+
+class Friend(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+
+    id_server = models.ForeignKey(User, on_delete=models.CASCADE, related_name="friends_as_server")
+    id_recipe = models.ForeignKey(User, on_delete=models.CASCADE, related_name="friends_as_recipe")
+
+    def __str__(self):
+        return f"{self.id_server.username} es aimgo de {self.id_recipe.username}"
+
