@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Fitness</title></head>
+<body>
+    <h1>Hola, {{ user.username }}</h1>
+    <a href="{% url "logout" %}">Cerrar Sesión</a>
+    <hr>
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% else %}
+        <h2>Mis Actividades</h2>
+        <ul>
+            {% for act in actividades %}
+                <li>{{ act.name }} - {{ act.description }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

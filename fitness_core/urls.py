@@ -16,7 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from web import views
+from django.contrib.auth.views import LoginView, LogoutView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("", views.inicio, name="inicio"),
+
+    #ruta del login personalizado
+    path("login/", LoginView.as_view(template_name="login.html"), name="login"),
+
+    #Ruta para cerrar sesion(redirige al login tras salir)
+    path("logout/", views.logout_view, name="logout"),
 ]

@@ -1,6 +1,7 @@
 from django.db import models
 import uuid
 from django.contrib.auth.models import User
+from django.core.validators import MinLengthValidator
 
 class Profile(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -12,7 +13,7 @@ class Profile(models.Model):
 
 class Notification(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    type = models.TextField()
+    type = models.TextField(validators=[MinLengthValidator(3)])
     date = models.DateField()
     id_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="notifications")
 
@@ -51,5 +52,5 @@ class Friend(models.Model):
     id_recipe = models.ForeignKey(User, on_delete=models.CASCADE, related_name="friends_as_recipe")
 
     def __str__(self):
-        return f"{self.id_server.username} es aimgo de {self.id_recipe.username}"
+        return f"{self.id_server.username} es amigo de {self.id_recipe.username}"
 
