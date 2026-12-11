@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Actividades - Fitness App</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{% url 'dashboard' %}" class="navbar-brand">
+            FITNESS.CORE
+            <span>Mis Actividades</span>
+        </a>
+        <div class="navbar-actions">
+            <a href="{% url 'dashboard' %}" class="btn-nav btn-nav-outline">← Volver al Panel</a>
+        </div>
+    </nav>
+
+    <div class="main-container" style="background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1470&auto=format&fit=crop');">
+        <div class="glass-card" style="max-width: 800px; width: 90%;">
+            <h2 style="text-align: left; margin-bottom: 30px;">Todas mis actividades</h2>
+            
+            <ul class="list-group">
+                {% for act in actividades %}
+                    <li>
+                        <a href="{% url 'activity_detail' act.pk %}">{{ act.name }}</a>
+                        <a href="{% url 'activity_detail' act.pk %}" class="btn-nav btn-nav-primary" style="padding: 5px 15px; font-size: 12px;">Ver Detalle</a>
+                    </li>
+                {% empty %}
+                    <li style="justify-content: center; color: #94a3b8;">No hay actividades registradas.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

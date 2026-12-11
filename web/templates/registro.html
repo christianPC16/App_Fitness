@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Cuenta - Fitness App</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{% url 'landing' %}" class="navbar-brand">
+            FITNESS.CORE
+            <span>Impulsa tu potencial</span>
+        </a>
+        <div class="navbar-actions">
+            <a href="{% url 'login' %}" class="btn-nav btn-nav-outline">Iniciar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="main-container" style="background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop');">
+        <div class="glass-card">
+            <h2>Crear Cuenta</h2>
+            <p class="subtitle">Únete a la comunidad y empieza a registrar tus rutinas.</p>
+            
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn-main">REGISTRARSE</button>
+            </form>
+            
+            <a href="{% url 'login' %}" class="link">¿Ya tienes cuenta? Inicia sesión</a>
+        </div>
+    </div>
+</body>
+</html>

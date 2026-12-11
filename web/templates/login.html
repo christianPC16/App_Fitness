@@ -1,39 +1,46 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Iniciar Sesión - Fitness App</title>
-    <style>
-        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; }
-        .login-box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 300px; }
-        .login-box h2 { text-align: center; }
-        .login-box input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        .login-box button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
-        .login-box button:hover { background: #0056b3; }
-        .error { color: red; text-align: center; font-size: 14px; }
-    </style>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <div class="login-box">
-        <h2>Mi Fitness App</h2>
-        
-        <!-- Mensaje de error si la contraseña es incorrecta -->
-        {% if form.errors %}
-            <p class="error">Usuario o contraseña incorrectos. Inténtalo de nuevo.</p>
-        {% endif %}
+    <nav class="navbar">
+        <a href="{% url 'landing' %}" class="navbar-brand">
+            FITNESS.CORE
+            <span>Impulsa tu potencial</span>
+        </a>
+        <div class="navbar-actions">
+            <a href="{% url 'registro' %}" class="btn-nav btn-nav-primary">Registro</a>
+        </div>
+    </nav>
 
-        <form method="post">
-            {% csrf_token %}
-            <!-- Campo de usuario -->
-            <label for="id_username">Usuario:</label>
-            {{ form.username }}
+    <div class="main-container" style="background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=1470&auto=format&fit=crop');">
+        <div class="glass-card">
+            <h2>Iniciar Sesión</h2>
+            <p class="subtitle">Introduce tus credenciales para acceder a tu panel de entrenamiento.</p>
             
-            <!-- Campo de contraseña -->
-            <label for="id_password">Contraseña:</label>
-            {{ form.password }}
+            {% if form.errors %}
+                <div class="alert-error">Usuario o contraseña incorrectos.</div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <p>
+                    <label for="id_username">Usuario</label>
+                    {{ form.username }}
+                </p>
+                <p>
+                    <label for="id_password">Contraseña</label>
+                    {{ form.password }}
+                </p>
+                <button type="submit" class="btn-main">ENTRAR</button>
+            </form>
             
-            <button type="submit">Entrar</button>
-        </form>
+            <a href="{% url 'registro' %}" class="link">¿No tienes cuenta? Regístrate aquí</a>
+        </div>
     </div>
 </body>
 </html>

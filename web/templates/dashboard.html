@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Fitness App</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{% url 'dashboard' %}" class="navbar-brand">
+            FITNESS.CORE
+            <span>Panel de Control</span>
+        </a>
+        <div class="navbar-actions">
+            <a href="{% url 'activity_list' %}" class="btn-nav btn-nav-outline">Mis Actividades</a>
+            <!-- Logout como formulario POST (obligatorio en Django moderno) -->
+            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-nav btn-nav-primary" style="border: none; cursor: pointer;">Salir</button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- Fondo: Persona estirando -->
+    <div class="main-container" style="background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1470&auto=format&fit=crop');">
+        <div class="glass-card" style="max-width: 800px; width: 90%;">
+            <h2>Hola, {{ user.username }} 👋</h2>
+            <p class="subtitle">Tienes <strong>{{ total_actividades }}</strong> actividades registradas en tu cuenta.</p>
+            
+            <a href="{% url 'activity_create' %}" class="btn-main" style="text-decoration: none; display: block; margin: 0 auto 30px auto; max-width: 300px;">+ AÑADIR NUEVA ACTIVIDAD</a>
+
+            <h3 style="text-align: left; color: #ccff00; margin-bottom: 15px; text-transform: uppercase; font-size: 14px; letter-spacing: 1px;">Últimas Actividades</h3>
+            
+            <ul class="list-group">
+                {% for act in actividades|slice:":5" %}
+                    <li>
+                        <a href="{% url 'activity_detail' act.pk %}">{{ act.name }}</a>
+                        <span style="font-size: 13px; color: #94a3b8; margin-left: 10px;">{{ act.description|truncatechars:30 }}</span>
+                    </li>
+                {% empty %}
+                    <li style="justify-content: center; color: #94a3b8;">No hay actividades aún. ¡Crea la primera!</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
