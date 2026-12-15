@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Editar Foto - Fitness App{% endblock %}
+{% block subtitulo %}Editar Perfil{% endblock %}
+{% block imagen_fondo %}https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop{% endblock %}
+
+{% block contenido %}
+    <h2>Subir nueva foto</h2>
+    <p class="subtitle">Selecciona una imagen de tu dispositivo.</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-main">GUARDAR FOTO</button>
+    </form>
+
+    <a href="{% url 'perfil' %}" class="link">Cancelar y volver</a>
+{% endblock %}

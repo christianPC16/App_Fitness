@@ -1,32 +1,18 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Nueva Actividad - Fitness App</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
-    <nav class="navbar">
-        <a href="{% url 'dashboard' %}" class="navbar-brand">
-            FITNESS.CORE
-            <span>Nueva Actividad</span>
-        </a>
-    </nav>
 
-    <div class="main-container" style="background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=1470&auto=format&fit=crop');">
-        <div class="glass-card">
-            <h2>Añadir Actividad</h2>
-            <p class="subtitle">Rellena los datos para registrar un nuevo entrenamiento.</p>
-            
-            <form method="post">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="btn-main">GUARDAR ACTIVIDAD</button>
-            </form>
-            
-            <a href="{% url 'dashboard' %}" class="link">Cancelar y volver al panel</a>
-        </div>
-    </div>
-</body>
-</html>
+{% block titulo %}Nueva Actividad - Fitness App{% endblock %}
+{% block subtitulo %}Nueva Actividad{% endblock %}
+
+{% block contenido %}
+    <h2>Añadir Actividad</h2>
+    <p class="subtitle">Rellena los datos y sube una foto.</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-main">GUARDAR ACTIVIDAD</button>
+    </form>
+
+    <a href="{% url 'dashboard' %}" class="link">Cancelar y volver</a>
+{% endblock %}

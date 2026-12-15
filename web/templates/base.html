@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Fitness App{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- NAVBAR COMÚN -->
+    <nav class="navbar">
+        <a href="{% url 'dashboard' %}" class="navbar-brand">
+            FITNESS.CORE
+            <span>{% block subtitulo %}Panel de Control{% endblock %}</span>
+        </a>
+        <div class="navbar-actions">
+            <a href="{% url 'activity_list' %}" class="btn-nav btn-nav-outline">Mis Actividades</a>
+
+            <div class="nav-icons">
+                <a href="{% url 'notificaciones' %}" class="bell-icon" title="Notificaciones">
+                    🔔
+                    {% if total_notificaciones > 0 %}
+                        <span class="badge">{{ total_notificaciones }}</span>
+                    {% endif %}
+                </a>
+                <a href="{% url 'perfil' %}" class="profile-circle" title="Mi Perfil">
+                    {% if perfil and perfil.contenido_base64 %}
+                        <img src="{% url 'perfil_foto' user_id=user.id %}" alt="Perfil">
+                    {% else %}
+                        {{ user.username|slice:":1"|upper }}
+                    {% endif %}
+                </a>
+            </div>
+
+            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-nav btn-nav-primary" style="border: none; cursor: pointer;">Salir</button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO DINÁMICO CON FONDO -->
+    <div class="main-container" style="background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('{% block imagen_fondo %}https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1470&auto=format&fit=crop{% endblock %}');">
+        <div class="glass-card" style="max-width: 900px; width: 90%;">
+            {% block contenido %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

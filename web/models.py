@@ -8,6 +8,10 @@ class Profile(models.Model):
     photo = models.TextField(blank=True, null=True)
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
 
+    #Imagen en Base64
+    contenido_base64 = models.TextField(default="", blank=True, null=True)
+    tipo_mime = models.CharField(max_length=100, blank=True)
+
     def __str__(self):
         return f"Perfil de {self.user.username}"
 
@@ -26,6 +30,14 @@ class Activity(models.Model):
     description = models.TextField()
     photo = models.TextField(blank=True, null=True)
     performance = models.JSONField(default=dict, blank=True)
+
+    contenido_base64 = models.TextField(default="", blank=True, null=True)
+    tipo_mime = models.CharField(max_length=100, blank=True)
+
+    @property
+    def descripcion_larga(self):
+        """Propiedad dinámica que indica si la descripcion es larga (>50 carac)"""
+        return len(self.description) > 50
 
     def __str__(self):
         return self.name

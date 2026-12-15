@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Notificaciones - Fitness App{% endblock %}
+{% block subtitulo %}Notificaciones{% endblock %}
+
+{% block contenido %}
+    <h2>Tus Notificaciones</h2>
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+    <ul style="list-style: none; padding: 0; text-align: left;">
+        {% for noti in notificaciones %}
+        <li style="padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 10px; color: #f8fafc; display: flex; justify-content: space-between;">
+            <strong>🔔 {{ noti.type }}</strong>
+            <span style="color: #94a3b8; font-size: 13px;">{{ noti.date }}</span>
+        </li>
+        {% empty %}
+        <li style="color: #94a3b8; font-style: italic;">No tienes notificaciones.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

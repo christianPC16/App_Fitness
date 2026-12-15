@@ -1,29 +1,31 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ actividad.name }} - Fitness App</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
-    <nav class="navbar">
-        <a href="{% url 'dashboard' %}" class="navbar-brand">
-            FITNESS.CORE
-            <span>Detalle de Actividad</span>
-        </a>
-    </nav>
 
-    <div class="main-container" style="background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop');">
-        <div class="glass-card" style="max-width: 600px;">
-            <h2 style="color: #ccff00; text-align: left;">{{ actividad.name }}</h2>
-            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
-            
-            <p style="text-align: left; margin-bottom: 10px; color: #ccff00; font-size: 12px; text-transform: uppercase; font-weight: bold;">Descripción:</p>
-            <p style="text-align: left; color: #f8fafc; line-height: 1.6; margin-bottom: 30px;">{{ actividad.description }}</p>
+{% block titulo %}{{ actividad.name }} - Fitness App{% endblock %}
+{% block subtitulo %}Detalle de Actividad{% endblock %}
+{% block imagen_fondo %}https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop{% endblock %}
 
-            <a href="{% url 'activity_list' %}" class="btn-main" style="text-decoration: none; display: block; max-width: 250px; margin: 0 auto;">VOLVER A LA LISTA</a>
-        </div>
-    </div>
-</body>
-</html>
+{% block contenido %}
+    <h2 style="color: #ccff00; text-align: left;">{{ actividad.name }}</h2>
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+    <p style="text-align: left; margin-bottom: 10px; color: #ccff00; font-size: 12px; text-transform: uppercase; font-weight: bold;">Descripción:</p>
+    <p style="text-align: left; color: #f8fafc; line-height: 1.6; margin-bottom: 20px;">{{ actividad.description }}</p>
+
+    <p style="text-align: left; color: #94a3b8; font-size: 14px; margin-bottom: 25px;">
+        <strong>¿Es intensa?:</strong>
+        {% if actividad.es_intensa %}
+            🔥 Sí, ¡a tope!
+        {% else %}
+            😌 No, es suave.
+        {% endif %}
+    </p>
+
+    {% if actividad.contenido_base64 %}
+        <img src="{% url 'activity_imagen' id_activity=actividad.id %}" alt="{{ actividad.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
+    {% else %}
+        <p style="color: #94a3b8; font-style: italic; margin-bottom: 20px;">Esta actividad no tiene foto.</p>
+    {% endif %}
+
+    <a href="{% url 'activity_list' %}" class="btn-main" style="text-decoration: none; display: block; max-width: 250px; margin: 0 auto;">VOLVER A LA LISTA</a>
+{% endblock %}

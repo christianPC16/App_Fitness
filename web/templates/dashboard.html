@@ -1,48 +1,60 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard - Fitness App</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
-    <nav class="navbar">
-        <a href="{% url 'dashboard' %}" class="navbar-brand">
-            FITNESS.CORE
-            <span>Panel de Control</span>
-        </a>
-        <div class="navbar-actions">
-            <a href="{% url 'activity_list' %}" class="btn-nav btn-nav-outline">Mis Actividades</a>
-            <!-- Logout como formulario POST (obligatorio en Django moderno) -->
-            <form method="post" action="{% url 'logout' %}" style="display: inline;">
-                {% csrf_token %}
-                <button type="submit" class="btn-nav btn-nav-primary" style="border: none; cursor: pointer;">Salir</button>
-            </form>
-        </div>
-    </nav>
 
-    <!-- Fondo: Persona estirando -->
-    <div class="main-container" style="background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1470&auto=format&fit=crop');">
-        <div class="glass-card" style="max-width: 800px; width: 90%;">
-            <h2>Hola, {{ user.username }} 👋</h2>
-            <p class="subtitle">Tienes <strong>{{ total_actividades }}</strong> actividades registradas en tu cuenta.</p>
-            
-            <a href="{% url 'activity_create' %}" class="btn-main" style="text-decoration: none; display: block; margin: 0 auto 30px auto; max-width: 300px;">+ AÑADIR NUEVA ACTIVIDAD</a>
+{% block titulo %}Dashboard - Fitness App{% endblock %}
+{% block subtitulo %}Panel de Control{% endblock %}
 
-            <h3 style="text-align: left; color: #ccff00; margin-bottom: 15px; text-transform: uppercase; font-size: 14px; letter-spacing: 1px;">Últimas Actividades</h3>
-            
-            <ul class="list-group">
-                {% for act in actividades|slice:":5" %}
-                    <li>
-                        <a href="{% url 'activity_detail' act.pk %}">{{ act.name }}</a>
-                        <span style="font-size: 13px; color: #94a3b8; margin-left: 10px;">{{ act.description|truncatechars:30 }}</span>
-                    </li>
-                {% empty %}
-                    <li style="justify-content: center; color: #94a3b8;">No hay actividades aún. ¡Crea la primera!</li>
-                {% endfor %}
-            </ul>
-        </div>
-    </div>
-</body>
-</html>
+{% block contenido %}
+    <h2 style="text-align: center;">HOLA, {{ user.username }} 👋</h2>
+    <p class="subtitle" style="text-align: center;">Tienes <strong>{{ total_actividades }}</strong> actividades registradas.</p>
+
+    {% if error %}
+        <p style="color: #ef4444; background: rgba(239, 68, 68, 0.1); padding: 12px; border-radius: 8px; border: 1px solid #ef4444; text-align: center; margin-bottom: 20px; font-weight: 600;">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    <a href="{% url 'activity_create' %}" class="btn-main" style="text-decoration: none; display: block; margin: 0 auto 30px auto; max-width: 300px;">+ AÑADIR NUEVA ACTIVIDAD</a>
+
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+    <section style="margin: 30px 0; text-align: left;">
+        <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Últimas Actividades</h3>
+        <ul style="list-style: none; padding: 0;">
+            {% for act in actividades|slice:":5" %}
+            <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between;">
+                <a href="{% url 'activity_detail' act.pk %}" style="color: #f8fafc; text-decoration: none; font-weight: 600;">{{ act.name }}</a>
+                <span style="color: #94a3b8; font-size: 13px;">{{ act.description|truncatechars:30 }}</span>
+            </li>
+            {% empty %}
+            <li style="color: #94a3b8; font-style: italic;">No hay actividades aún.</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+    <section style="margin: 30px 0; text-align: left;">
+        <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Mi Calendario</h3>
+        <ul style="list-style: none; padding: 0;">
+            {% for cal in calendarios %}
+            <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: #f8fafc;">📅 {{ cal.date }} — {{ cal.id_activity.name }}</li>
+            {% empty %}
+            <li style="color: #94a3b8; font-style: italic;">No hay eventos.</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+    <section style="margin: 30px 0; text-align: left;">
+        <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Mis Amigos</h3>
+        <ul style="list-style: none; padding: 0;">
+            {% for amigo in amigos %}
+            <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: #f8fafc;">👥 {{ amigo.id_server.username }} ↔ {{ amigo.id_recipe.username }}</li>
+            {% empty %}
+            <li style="color: #94a3b8; font-style: italic;">Aún no tienes amigos.</li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

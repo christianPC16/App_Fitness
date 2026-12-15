@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Mi Perfil - Fitness App{% endblock %}
+{% block subtitulo %}Mi Perfil{% endblock %}
+{% block imagen_fondo %}https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop{% endblock %}
+
+{% block contenido %}
+    <div style="text-align: center; margin-bottom: 20px;">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background-color: #ccff00; color: #0f172a; font-size: 40px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto; overflow: hidden; border: 3px solid white;">
+            {% if perfil and perfil.contenido_base64 %}
+                <img src="{% url 'perfil_foto' user_id=user.id %}" alt="Foto" style="width: 100%; height: 100%; object-fit: cover;">
+            {% else %}
+                {{ user.username|slice:":1"|upper }}
+            {% endif %}
+        </div>
+    </div>
+
+    <h2 style="text-align: center;">{{ user.username }}</h2>
+    <a href="{% url 'editar_perfil' %}" class="btn-main" style="text-decoration: none; display: block; max-width: 250px; margin: 15px auto;">CAMBIAR FOTO</a>
+
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 25px 0;">
+
+    <p style="text-align: left; color: #cbd5e1;"><strong>Usuario:</strong> {{ user.username }}</p>
+    <p style="text-align: left; color: #cbd5e1;"><strong>Nombre completo:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+    <p style="text-align: left; color: #cbd5e1;"><strong>Correo electrónico:</strong> {{ user.email }}</p>
+    <p style="text-align: left; color: #cbd5e1;"><strong>Fecha de registro:</strong> {{ user.date_joined|date:"d/m/Y" }}</p>
+{% endblock %}
