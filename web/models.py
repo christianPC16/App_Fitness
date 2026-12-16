@@ -63,6 +63,8 @@ class Friend(models.Model):
     id_server = models.ForeignKey(User, on_delete=models.CASCADE, related_name="friends_as_server")
     id_recipe = models.ForeignKey(User, on_delete=models.CASCADE, related_name="friends_as_recipe")
 
+    estado = models.CharField(max_length=20, default="pendiente")
+    
     def __str__(self):
         return f"{self.id_server.username} es amigo de {self.id_recipe.username}"
 

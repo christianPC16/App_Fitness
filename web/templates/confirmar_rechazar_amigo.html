@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block titulo %}Rechazar solicitud{% endblock %}
+{% block subtitulo %}Rechazar solicitud{% endblock %}
+{% block contenido %}
+    <h2>¿Rechazar solicitud?</h2>
+    <p class="subtitle">Vas a rechazar la solicitud de amistad de <strong>{{ solicitud.id_server.username }}</strong>.</p>
+    <form method="post">{% csrf_token %}
+        <button type="submit" class="btn-main" style="background-color: #ef4444; color: white;">SÍ, RECHAZAR</button>
+    </form>
+    <a href="{% url 'amigos' %}" class="link">Cancelar</a>
+{% endblock %}

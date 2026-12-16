@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block titulo %}Aceptar solicitud{% endblock %}
+{% block subtitulo %}Aceptar solicitud{% endblock %}
+{% block contenido %}
+    <h2>¿Aceptar solicitud?</h2>
+    <p class="subtitle">Vas a aceptar la solicitud de amistad de <strong>{{ solicitud.id_server.username }}</strong>.</p>
+    <form method="post">{% csrf_token %}
+        <button type="submit" class="btn-main">SÍ, ACEPTAR</button>
+    </form>
+    <a href="{% url 'amigos' %}" class="link">Cancelar</a>
+{% endblock %}

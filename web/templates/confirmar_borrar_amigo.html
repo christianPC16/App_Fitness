@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Borrar Amigo - Fitness App{% endblock %}
+{% block subtitulo %}Borrar Amigo{% endblock %}
+
+{% block contenido %}
+    <h2>¿Borrar amigo?</h2>
+    <p class="subtitle">
+        Vas a eliminar la amistad entre <strong>{{ amigo.id_server.username }}</strong> y <strong>{{ amigo.id_recipe.username }}</strong>.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-main" style="background-color: #ef4444; color: white;">SÍ, BORRAR</button>
+    </form>
+
+    <a href="{% url 'amigos' %}" class="link">Cancelar y volver</a>
+{% endblock %}

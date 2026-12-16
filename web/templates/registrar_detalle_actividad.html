@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Registrar {{ actividad.name }} - Fitness App{% endblock %}
+{% block subtitulo %}Registrar {{ actividad.name }}{% endblock %}
+
+{% block contenido %}
+    <h2>{{ actividad.name }}</h2>
+    <p class="subtitle">{{ actividad.description }}</p>
+
+    {% if actividad.photo %}
+        <img src="{{ actividad.photo }}" alt="{{ actividad.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
+    {% endif %}
+
+    <form method="post" class="formulario">
+        {% csrf_token %}
+
+        <p>
+            <label>Fecha</label>
+            <input type="date" name="date" required>
+        </p>
+
+        {% for campo in campos %}
+        <p>
+            <label>{{ campo.etiqueta }}</label>
+            {% if campo.clave == "tiempo" %}
+                <input type="number" step="any" name="{{ campo.clave }}" min="0" max="600" required>
+            {% else %}
+                <input type="number" step="any" name="{{ campo.clave }}" min="0" required>
+            {% endif %}
+        </p>
+        {% endfor %}
+
+        <button type="submit" class="btn-main">GUARDAR REGISTRO</button>
+    </form>
+
+    <a href="{% url 'registrar_actividad' %}" class="link">← Volver a la lista</a>
+{% endblock %}

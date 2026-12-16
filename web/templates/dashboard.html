@@ -6,7 +6,7 @@
 
 {% block contenido %}
     <h2 style="text-align: center;">HOLA, {{ user.username }} 👋</h2>
-    <p class="subtitle" style="text-align: center;">Tienes <strong>{{ total_actividades }}</strong> actividades registradas.</p>
+    <p class="subtitle" style="text-align: center;">Tienes <strong>{{ total_registros }}</strong> actividades registradas.</p>
 
     {% if error %}
         <p style="color: #ef4444; background: rgba(239, 68, 68, 0.1); padding: 12px; border-radius: 8px; border: 1px solid #ef4444; text-align: center; margin-bottom: 20px; font-weight: 600;">
@@ -14,41 +14,65 @@
         </p>
     {% endif %}
 
-    <a href="{% url 'activity_create' %}" class="btn-main" style="text-decoration: none; display: block; margin: 0 auto 30px auto; max-width: 300px;">+ AÑADIR NUEVA ACTIVIDAD</a>
+    <a href="{% url 'registrar_actividad' %}" class="btn-main" style="text-decoration: none; display: block; margin: 0 auto 30px auto; max-width: 300px;">+ REGISTRAR ACTIVIDAD</a>
 
     <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
 
+    <!-- CALENDARIO PRIMERO -->
+    <section style="margin: 30px 0; text-align: left;">
+        <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase; margin-bottom: 10px;">Mi Calendario — {{ nombre_mes }} {{ anio }}</h3>
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; color: #94a3b8; font-size: 12px; margin-bottom: 5px;">
+            <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;">
+            {% for semana in cal_semana %}
+                {% for dia in semana %}
+                    {% if dia == 0 %}
+                        <div style="padding: 8px;"></div>
+                    {% else %}
+                        {% if dia in dias_con_ejercicio %}
+                            <div style="padding: 8px; background-color: #ccff00; color: #0f172a; border-radius: 6px; font-weight: bold; text-align: center;">{{ dia }}</div>
+                        {% else %}
+                            <div style="padding: 8px; background-color: rgba(255,255,255,0.05); color: #f8fafc; border-radius: 6px; text-align: center;">{{ dia }}</div>
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+    <!-- ACTIVIDADES DESPUÉS -->
     <section style="margin: 30px 0; text-align: left;">
         <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Últimas Actividades</h3>
         <ul style="list-style: none; padding: 0;">
-            {% for act in actividades|slice:":5" %}
-            <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between;">
-                <a href="{% url 'activity_detail' act.pk %}" style="color: #f8fafc; text-decoration: none; font-weight: 600;">{{ act.name }}</a>
-                <span style="color: #94a3b8; font-size: 13px;">{{ act.description|truncatechars:30 }}</span>
+            {% for reg in registros|slice:":5" %}
+            <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+                <a href="{% url 'activity_detail' reg.id_activity.pk %}" style="color: #f8fafc; text-decoration: none; font-weight: 600;">
+                    {{ reg.id_activity.name }}
+                </a>
+                <span style="color: #94a3b8; font-size: 13px;">
+                    {{ reg.date }} —
+                    {% for clave, valor in reg.meta.items %}
+                        {{ clave }}: {{ valor }}{% if not forloop.last %} | {% endif %}
+                    {% endfor %}
+                </span>
             </li>
             {% empty %}
-            <li style="color: #94a3b8; font-style: italic;">No hay actividades aún.</li>
+            <li style="color: #94a3b8; font-style: italic;">No has registrado actividades aún.</li>
             {% endfor %}
         </ul>
     </section>
 
     <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
 
+    <!-- AMIGOS (resumen) -->
     <section style="margin: 30px 0; text-align: left;">
-        <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Mi Calendario</h3>
-        <ul style="list-style: none; padding: 0;">
-            {% for cal in calendarios %}
-            <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: #f8fafc;">📅 {{ cal.date }} — {{ cal.id_activity.name }}</li>
-            {% empty %}
-            <li style="color: #94a3b8; font-style: italic;">No hay eventos.</li>
-            {% endfor %}
-        </ul>
-    </section>
-
-    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
-
-    <section style="margin: 30px 0; text-align: left;">
-        <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Mis Amigos</h3>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase; margin: 0;">Mis Amigos</h3>
+            <a href="{% url 'amigos' %}" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px;">GESTIONAR AMIGOS</a>
+        </div>
         <ul style="list-style: none; padding: 0;">
             {% for amigo in amigos %}
             <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: #f8fafc;">👥 {{ amigo.id_server.username }} ↔ {{ amigo.id_recipe.username }}</li>

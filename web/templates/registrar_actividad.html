@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Registrar Actividad - Fitness App{% endblock %}
+{% block subtitulo %}Registrar Actividad{% endblock %}
+
+{% block contenido %}
+    <h2>Registrar un entrenamiento</h2>
+    <p class="subtitle">Elige la actividad que has hecho hoy.</p>
+
+    <ul style="list-style: none; padding: 0;">
+        {% for act in actividades %}
+        <li style="padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 12px; text-align: left;">
+                {% if act.photo %}
+                    <img src="{{ act.photo }}" alt="{{ act.name }}" style="width: 55px; height: 55px; object-fit: cover; border-radius: 8px;">
+                {% endif %}
+                <div>
+                    <strong style="color: #f8fafc;">{{ act.name }}</strong>
+                    <p style="color: #94a3b8; font-size: 13px; margin: 0;">{{ act.description|truncatechars:60 }}</p>
+                </div>
+            </div>
+            <a href="{% url 'registrar_detalle' actividad_id=act.id %}" class="btn-nav btn-nav-primary" style="padding: 6px 16px; font-size: 13px;">REGISTRAR</a>
+        </li>
+        {% empty %}
+        <li style="color: #94a3b8; font-style: italic;">No hay actividades en el catálogo.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'dashboard' %}" class="link">Cancelar y volver</a>
+{% endblock %}

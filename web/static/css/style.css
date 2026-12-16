@@ -333,3 +333,28 @@ textarea:focus {
     height: 100%;
     object-fit: cover;
 }
+
+/* Forzar estilo oscuro a number, date, etc. */
+input[type="number"],
+input[type="date"],
+input[type="file"],
+select {
+    width: 100%;
+    padding: 15px;
+    background-color: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-size: 15px;
+    color: #ffffff;
+    transition: all 0.3s;
+    box-sizing: border-box;
+}
+
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus {
+    border-color: #ccff00;
+    outline: none;
+    background-color: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 0 4px rgba(204, 255, 0, 0.1);
+}

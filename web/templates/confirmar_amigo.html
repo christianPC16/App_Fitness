@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Añadir Amigo - Fitness App{% endblock %}
+{% block subtitulo %}Añadir Amigo{% endblock %}
+
+{% block contenido %}
+    <h2>¿Añadir amigo?</h2>
+    <p class="subtitle">
+        Vas a añadir a <strong>{{ otro_usuario.username }}</strong> a tu lista de amigos.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-main">SÍ, AÑADIR</button>
+    </form>
+
+    <a href="{% url 'amigos' %}" class="link">Cancelar y volver</a>
+{% endblock %}

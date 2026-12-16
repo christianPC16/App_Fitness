@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Borrar Registro - Fitness App{% endblock %}
+{% block subtitulo %}Borrar Registro{% endblock %}
+
+{% block contenido %}
+    <h2>¿Borrar registro?</h2>
+    <p class="subtitle">
+        Vas a borrar el registro de <strong>{{ registro.id_activity.name }}</strong> del día <strong>{{ registro.date }}</strong>.
+        Esta acción no se puede deshacer.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-main" style="background-color: #ef4444; color: white;">SÍ, BORRAR</button>
+    </form>
+
+    <a href="{% url 'activity_list' %}" class="link">Cancelar y volver</a>
+{% endblock %}

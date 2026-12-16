@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Mis Amigos - Fitness App{% endblock %}
+{% block subtitulo %}Mis Amigos{% endblock %}
+
+{% block contenido %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="margin: 0;">Mis amigos</h2>
+        <a href="{% url 'dashboard' %}" class="btn-nav btn-nav-outline">← Volver</a>
+    </div>
+
+    <!-- SOLICITUDES PENDIENTES -->
+    <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Solicitudes pendientes</h3>
+    <ul style="list-style: none; padding: 0;">
+        {% for sol in solicitudes %}
+        <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+            <span style="color: #f8fafc;">👤 {{ sol.id_server.username }} quiere ser tu amigo</span>
+            <div style="display: flex; gap: 8px;">
+                <a href="{% url 'aceptar_amigo' amigo_id=sol.id %}" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px;">ACEPTAR</a>
+                <a href="{% url 'rechazar_amigo' amigo_id=sol.id %}" class="btn-nav" style="background-color: #ef4444; color: white; padding: 5px 12px; font-size: 12px;">RECHAZAR</a>
+            </div>
+        </li>
+        {% empty %}
+        <li style="color: #94a3b8; font-style: italic;">No tienes solicitudes pendientes.</li>
+        {% endfor %}
+    </ul>
+    <!-- SOLICITUDES ENVIADAS -->
+    <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase; margin-top: 20px;">Solicitudes enviadas</h3>
+    <ul style="list-style: none; padding: 0;">
+        {% for env in solicitudes_enviadas %}
+        <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+            <span style="color: #f8fafc;">⏳ {{ env.id_recipe.username }} (pendiente)</span>
+            <a href="{% url 'borrar_amigo' amigo_id=env.id %}" class="btn-nav" style="background-color: #ef4444; color: white; padding: 5px 12px; font-size: 12px;">CANCELAR</a>
+        </li>
+        {% empty %}
+        <li style="color: #94a3b8; font-style: italic;">No has enviado solicitudes.</li>
+        {% endfor %}
+    </ul>
+
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+    <!-- AMIGOS ACEPTADOS -->
+    <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Amigos actuales</h3>
+    <ul style="list-style: none; padding: 0;">
+        {% for amigo in amigos %}
+        <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+            <span style="color: #f8fafc;">👥 {{ amigo.id_server.username }} ↔ {{ amigo.id_recipe.username }}</span>
+            <a href="{% url 'borrar_amigo' amigo_id=amigo.id %}" class="btn-nav" style="background-color: #ef4444; color: white; padding: 5px 12px; font-size: 12px;">BORRAR</a>
+        </li>
+        {% empty %}
+        <li style="color: #94a3b8; font-style: italic;">Aún no tienes amigos.</li>
+        {% endfor %}
+    </ul>
+
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
+    <!-- AÑADIR AMIGO -->
+    <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Añadir amigo</h3>
+    <ul style="list-style: none; padding: 0;">
+        {% for usuario in usuarios_disponibles %}
+        <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+            <span style="color: #f8fafc;">{{ usuario.username }}</span>
+            <form method="post" action="{% url 'añadir_amigo' user_id=usuario.id %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px; border: none; cursor: pointer;">AÑADIR</button>
+            </form>
+        </li>
+        {% empty %}
+        <li style="color: #94a3b8; font-style: italic;">No hay usuarios disponibles para añadir.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
