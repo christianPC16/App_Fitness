@@ -151,11 +151,3 @@ LOGGING = {
         },
     },
 }
-if DEBUG:
-    LOGGING["handlers"]["file"] = {
-        "level": "INFO",
-        "class": "logging.FileHandler",
-        "filename": BASE_DIR / "app.log",
-    }
-    LOGGING["loggers"]["django"]["handlers"].append("file")
-    LOGGING["loggers"]["web"]["handlers"].append("file")
