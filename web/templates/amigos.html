@@ -10,7 +10,7 @@
         <a href="{% url 'dashboard' %}" class="btn-nav btn-nav-outline">← Volver</a>
     </div>
 
-    <!-- SOLICITUDES PENDIENTES -->
+    <!-- SOLICITUDES RECIBIDAS -->
     <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Solicitudes pendientes</h3>
     <ul style="list-style: none; padding: 0;">
         {% for sol in solicitudes %}
@@ -25,6 +25,9 @@
         <li style="color: #94a3b8; font-style: italic;">No tienes solicitudes pendientes.</li>
         {% endfor %}
     </ul>
+
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+
     <!-- SOLICITUDES ENVIADAS -->
     <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase; margin-top: 20px;">Solicitudes enviadas</h3>
     <ul style="list-style: none; padding: 0;">
@@ -55,8 +58,13 @@
 
     <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
 
-    <!-- AÑADIR AMIGO -->
+    <!-- BUSCAR Y AÑADIR AMIGO -->
     <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Añadir amigo</h3>
+    <form method="get" style="display: flex; gap: 10px; margin-bottom: 15px;">
+        <input type="text" name="q" value="{{ q }}" placeholder="Buscar por nombre de usuario..." style="flex: 1; padding: 10px; background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #ffffff;">
+        <button type="submit" class="btn-nav btn-nav-primary" style="border: none; cursor: pointer; padding: 10px 20px;">BUSCAR</button>
+    </form>
+
     <ul style="list-style: none; padding: 0;">
         {% for usuario in usuarios_disponibles %}
         <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
@@ -67,7 +75,9 @@
             </form>
         </li>
         {% empty %}
-        <li style="color: #94a3b8; font-style: italic;">No hay usuarios disponibles para añadir.</li>
+        <li style="color: #94a3b8; font-style: italic;">
+            {% if q %}No se encontraron usuarios con "{{ q }}".{% else %}Escribe un nombre para buscar.{% endif %}
+        </li>
         {% endfor %}
     </ul>
 {% endblock %}

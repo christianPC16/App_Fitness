@@ -1,22 +1,25 @@
+"""Vistas de la aplicación web Fitness"""
 import base64
 import calendar
+import logging
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
+from django.dispatch import receiver
+from django.contrib.auth.signals import user_login_failed, user_logged_in, user_logged_out
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.auth.models import Group, User
-from django.urls import reverse_lazy
-from django.views.generic import TemplateView
 from datetime import date
-
 from .models import Activity, Profile, Notification, Calendar, Friend
-from .forms import RegistroForm, ProfileForm,RegistroActividadForm
+from .forms import RegistroForm, ProfileForm
 
+
+logger = logging.getLogger(__name__)
 
 class NoHayActividadesError(Exception):
+    """Excepción lanzada cuando no hay actividades en la BD"""
     pass
-"""Excepción lanzada cuando no hay actividades en la BD"""
+
 
 #Vistas públicas
 
@@ -34,6 +37,7 @@ def vista_registro(request):
             #Añadir el usuario al grupo de clientes
             grupo, _ = Group.objects.get_or_create(name="clientes")
             usuario.groups.add(grupo)
+            logger.info(f"Nuevo usuario registrado: {usuario.username}")
 
             return redirect("login")
     else:
@@ -76,6 +80,7 @@ def vista_detalle_actividad(request, pk):
 @login_required
 def dashboard(request):
     """Vista principal que muestra un resumen completo al usuario"""
+    logger.info(f"{request.user.username} accedió al dashboard")
     #Perfil del usuario, si no existe lo creamos o passamos
     try:
         perfil = Profile.objects.get(user=request.user)
@@ -122,15 +127,6 @@ def dashboard(request):
         contexto["error"] = str(e)
         return render(request, "dashboard.html", contexto)
 
-def vista_mostrar_imagen(request, id_activity):
-    """Decodifica el base64 y devuelve la imagen como respuesta HTTP"""
-    actividad = get_object_or_404(Activity, id=id_activity)
-    if actividad.contenido_base64:
-        contenido_bytes = base64.b64decode(actividad.contenido_base64)
-        return HttpResponse(contenido_bytes, content_type=actividad.tipo_mime)
-    else:
-        return HttpResponse("No hay imagen disponible", status=404)
-
 @login_required
 def perfil_view(request):
     """Vista para mostrar la info del perfil del usuario"""
@@ -160,6 +156,15 @@ def notificaciones_view(request):
     return render(request, "notificaciones.html", contexto)
 
 @login_required
+def marcar_leida(request, notification_id):
+    """Marca una notificacion como leida (la elimina)"""
+    notification = get_object_or_404(Notification, id=notification_id, id_user=request.user)
+    if request.method == "POST":
+        notification.delete()
+        return redirect("notificaciones")
+    return redirect("notificaciones")
+
+@login_required
 def editar_perfil(request):
     """Vista para subir o actualizar la foto de perdil"""
     try:
@@ -177,6 +182,7 @@ def editar_perfil(request):
                 perfil.contenido_base64 = base64_str
                 perfil.tipo_mime = archivo.content_type
                 perfil.save()
+                logger.info(f"{request.user.username} actualizó su foto de perfil")
             return redirect("perfil")
     else:
         form = ProfileForm()
@@ -189,6 +195,7 @@ def editar_perfil(request):
     return render(request, "editar_perfil.html", contexto)
 
 def vista_foto_perfil(request, user_id):
+    """Devuelve la imagen de perfil del usuario decodificada de Base64."""
     perfil = get_object_or_404(Profile, user__id=user_id)
     if perfil.contenido_base64:
         contenido_bytes = base64.b64decode(perfil.contenido_base64)
@@ -198,22 +205,6 @@ def vista_foto_perfil(request, user_id):
 @login_required
 def registrar_actividad(request):
     """Vista para que el usuario elija una actividad y registr sus datos"""
-    if request.method == "POST":
-        form = RegistroActividadForm(request.POST)
-        if form.is_valid():
-            registro = form.save(commit=False)
-            registro.id_user = request.user
-
-            meta = {}
-            for clave, valor in request.POST.items():
-                if clave not in ["csrfmiddlewaretoken", "date", "id_activity"]:
-                    meta[clave] = valor
-            registro.meta = meta
-            registro.save()
-            return redirect("dashboard")
-    else:
-        form = RegistroActividadForm()
-
     try:
         perfil = Profile.objects.get(user=request.user)
     except Profile.DoesNotExist:
@@ -221,7 +212,6 @@ def registrar_actividad(request):
 
     actividades = Activity.objects.all()
     contexto= {
-        "form": form,
         "perfil": perfil,
         "total_notificaciones": Notification.objects.filter(id_user=request.user).count(),
         "actividades": actividades,
@@ -246,6 +236,7 @@ def registrar_detalle(request, actividad_id):
             id_user=request.user,
             meta=meta,
         )
+        logger.info(f"{request.user.username} registró {actividad.name} el {fecha}")
         return redirect("dashboard")
 
     campos = []
@@ -271,6 +262,7 @@ def borrar_registro(request, registro_id):
     registro = get_object_or_404(Calendar, id=registro_id, id_user=request.user)
 
     if request.method == "POST":
+        logger.info(f"{request.user.username} borró el registro {registro.id}")
         registro.delete()
         return redirect("activity_list")
 
@@ -296,7 +288,11 @@ def amigos_view(request):
         ids_amigos.add(s.id_server_id)
         ids_amigos.add(s.id_recipe_id)
 
-    usuarios_disponibles = User.objects.exclude(id=request.user.id).exclude(id__in=ids_amigos)
+    q = request.GET.get("q", "").strip()
+    if q:
+        usuarios_disponibles = User.objects.filter(username__icontains=q).exclude(id=request.user.id).exclude(id__in=ids_amigos)
+    else:
+        usuarios_disponibles = User.objects.none()
 
     try:
         perfil = Profile.objects.get(user=request.user)
@@ -308,6 +304,7 @@ def amigos_view(request):
         "solicitudes": solicitudes_pendientes,
         "solicitudes_enviadas": solicitudes_enviadas,
         "usuarios_disponibles": usuarios_disponibles,
+        "q": q,
         "perfil": perfil,
         "total_notificaciones": Notification.objects.filter(id_user=request.user).count(),
     }
@@ -333,6 +330,7 @@ def añadir_amigo(request, user_id):
                 date=date.today(),
                 id_user=otro_usuario,
             )
+            logger.info(f"{request.user.username} envió solicitud de amistad a {otro_usuario.username}")
         return redirect("amigos")
 
     contexto = {
@@ -347,6 +345,7 @@ def aceptar_amigo(request, amigo_id):
     if request.method == "POST":
         solicitud.estado = "aceptada"
         solicitud.save()
+        logger.info(f"{request.user.username} aceptó la solicitud de {solicitud.id_server.username}")
         return redirect("amigos")
     return render(request, "confirmar_aceptar_amigo.html", {"solicitud": solicitud})
 
@@ -354,8 +353,9 @@ def aceptar_amigo(request, amigo_id):
 def rechazar_amigo(request, amigo_id):
     """Rechazar una solicitud de amistad"""
     solicitud = get_object_or_404(Friend, id=amigo_id, id_recipe=request.user, estado="pendiente")
-    if request.methd == "POST":
+    if request.method == "POST":
         solicitud.delete()
+        logger.info(f"{request.user.username} rechazó la solicitud de {solicitud.id_server.username}")
         return redirect("amigos")
     return render(request, "confirmar_rechazar_amigo.html", {"solicitud": solicitud})
 
@@ -371,3 +371,20 @@ def borrar_amigo(request, amigo_id):
          "amigo": amigo,
      }
     return render(request, "confirmar_borrar_amigo.html", contexto)
+
+@receiver(user_login_failed)
+def log_login_fallido(sender, credentials, request, **kwargs):
+    """Registra en el log los intentos fallidos de login"""
+    username = credentials.get("username", "desconocido")
+    logger.warning(f"Intento de login fallido para el usuario: {username}")
+
+@receiver(user_logged_in)
+def log_login_correcto(sender, request, user, **kwargs):
+    """Registra en el log cuando un usuario inicia sesión correctamente"""
+    logger.info(f"Usuario {user.username} inició sesión correctamente")
+
+@receiver(user_logged_out)
+def log_logout(sender, request, user, **kwargs):
+    """Registra en el Log cuando un usuario cierra sesión"""
+    if user:
+        logger.info(f"Usuario {user.username} cerró sesión")

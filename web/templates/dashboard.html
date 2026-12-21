@@ -64,21 +64,4 @@
             {% endfor %}
         </ul>
     </section>
-
-    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
-
-    <!-- AMIGOS (resumen) -->
-    <section style="margin: 30px 0; text-align: left;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase; margin: 0;">Mis Amigos</h3>
-            <a href="{% url 'amigos' %}" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px;">GESTIONAR AMIGOS</a>
-        </div>
-        <ul style="list-style: none; padding: 0;">
-            {% for amigo in amigos %}
-            <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: #f8fafc;">👥 {{ amigo.id_server.username }} ↔ {{ amigo.id_recipe.username }}</li>
-            {% empty %}
-            <li style="color: #94a3b8; font-style: italic;">Aún no tienes amigos.</li>
-            {% endfor %}
-        </ul>
-    </section>
 {% endblock %}
