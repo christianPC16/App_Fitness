@@ -2,7 +2,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
-from .models import Profile, Activity
+from .models import Profile, Activity, Message
 
 class RegistroForm(UserCreationForm):
     """Formulario de registro de nuevos usuarios con nombre, apellidos y correo"""
@@ -51,3 +51,12 @@ class ActivityAdminForm(forms.ModelForm):
     class Meta:
         model = Activity
         fields = ["name", "description", "performance"]
+
+class MessageForm(forms.ModelForm):
+    """Formulario para enviar un mensaje"""
+    class Meta:
+        model = Message
+        fields = ["content"]
+        widgets = {
+            "content": forms.Textarea(attrs={"placeholder": "Escribe tu mensaje...", "rows": 3}),
+        }

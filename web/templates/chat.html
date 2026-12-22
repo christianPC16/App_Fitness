@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Chat con {{ amigo.username }} - Fitness App{% endblock %}
+{% block subtitulo %}Chat con {{ amigo.username }}{% endblock %}
+
+{% block contenido %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="margin: 0;">Chat con {{ amigo.username }}</h2>
+        <a href="{% url 'amigos' %}" class="btn-nav btn-nav-outline">← Volver</a>
+    </div>
+
+    <div style="max-height: 400px; overflow-y: auto; background: rgba(15,23,42,0.4); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+        {% for m in mensajes %}
+            <div style="margin-bottom: 10px; text-align: {% if m.sender == user %}right{% else %}left{% endif %};">
+                <span style="background: {% if m.sender == user %}#ccff00{% else %}#334155{% endif %}; color: {% if m.sender == user %}#0f172a{% else %}#f8fafc{% endif %}; padding: 8px 12px; border-radius: 12px; display: inline-block; max-width: 70%;">
+                    {{ m.content }}
+                </span>
+                <div style="font-size: 11px; color: #94a3b8;">{{ m.date|date:"d/m/Y H:i" }}</div>
+            </div>
+        {% empty %}
+            <p style="color: #94a3b8; text-align: center;">No hay mensajes aún. ¡Escribe el primero!</p>
+        {% endfor %}
+    </div>
+
+    <form method="post" class="formulario">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-main">ENVIAR</button>
+    </form>
+{% endblock %}

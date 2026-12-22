@@ -10,8 +10,8 @@ from django.contrib.auth.signals import user_login_failed, user_logged_in, user_
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import Group, User
 from datetime import date
-from .models import Activity, Profile, Notification, Calendar, Friend
-from .forms import RegistroForm, ProfileForm
+from .models import Activity, Profile, Notification, Calendar, Friend, Message
+from .forms import RegistroForm, ProfileForm, MessageForm
 
 
 logger = logging.getLogger(__name__)
@@ -407,6 +407,54 @@ def borrar_amigo(request, amigo_id):
          "amigo": amigo,
      }
     return render(request, "confirmar_borrar_amigo.html", contexto)
+
+@login_required
+def chat_amigo(request, user_id):
+    """Vista para ver y enviar mensajes con un amigo"""
+    amigo = get_object_or_404(User, id=user_id)
+
+    #Comprobar que son amigos aceptados
+    son_amigos = Friend.objects.filter(
+        (Q(id_server=request.user, id_recipe=amigo) | Q(id_server=amigo, id_recipe=request.user)) & Q(estado="aceptada")
+    ).exists()
+    if not son_amigos:
+        return redirect("amigos")
+
+    if request.method == "POST":
+        form = MessageForm(request.POST)
+        if form.is_valid():
+            mensaje = form.save(commit=False)
+            mensaje.sender = request.user
+            mensaje.receiver = amigo
+            mensaje.save()
+            #Crear notificacion para el receptor
+            Notification.objects.create(
+                type=f"Nuevo mensaje de {request.user.username}",
+                date=date.today(),
+                id_user=amigo,
+            )
+            logger.info(f"{request.user.username} envió un mensaje a {amigo.username}")
+            return redirect("chat_amigo", user_id=amigo.id)
+    else:
+        form = MessageForm()
+
+    mensajes = Message.objects.filter(
+        (Q(sender=request.user, receiver=amigo) | Q(sender=amigo, receiver=request.user))
+    ).order_by("date")
+
+    try:
+        perfil = Profile.objects.get(user=request.user)
+    except Profile.DoesNotExist:
+        perfil = None
+
+    contexto = {
+        "amigo": amigo,
+        "mensajes": mensajes,
+        "form": form,
+        "perfil": perfil,
+        "total_notificaciones": Notification.objects.filter(id_user=request.user).count(),
+    }
+    return render(request, "chat.html", contexto)
 
 @receiver(user_login_failed)
 def log_login_fallido(sender, credentials, request, **kwargs):

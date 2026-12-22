@@ -49,7 +49,14 @@
         {% for amigo in amigos %}
         <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
             <span style="color: #f8fafc;">👥 {{ amigo.id_server.username }} ↔ {{ amigo.id_recipe.username }}</span>
-            <a href="{% url 'borrar_amigo' amigo_id=amigo.id %}" class="btn-nav" style="background-color: #ef4444; color: white; padding: 5px 12px; font-size: 12px;">BORRAR</a>
+            <div style="display: flex; gap: 8px;">
+                {% if amigo.id_server == user %}
+                    <a href="{% url 'chat_amigo' user_id=amigo.id_recipe.id %}" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px;">CHAT</a>
+                {% else %}
+                    <a href="{% url 'chat_amigo' user_id=amigo.id_server.id %}" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px;">CHAT</a>
+                {% endif %}
+                <a href="{% url 'borrar_amigo' amigo_id=amigo.id %}" class="btn-nav" style="background-color: #ef4444; color: white; padding: 5px 12px; font-size: 12px;">BORRAR</a>
+            </div>
         </li>
         {% empty %}
         <li style="color: #94a3b8; font-style: italic;">Aún no tienes amigos.</li>

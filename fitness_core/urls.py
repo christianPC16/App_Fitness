@@ -32,4 +32,5 @@ urlpatterns = [
     path("amigos/<uuid:amigo_id>/aceptar/", views.aceptar_amigo, name="aceptar_amigo"),
     path("amigos/<uuid:amigo_id>/rechazar/", views.rechazar_amigo, name="rechazar_amigo"),
     path("amigos/<uuid:amigo_id>/borrar/", views.borrar_amigo, name="borrar_amigo"),
+    path("amigos/<int:user_id>/chat/", views.chat_amigo, name="chat_amigo"),
 ]

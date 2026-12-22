@@ -79,3 +79,14 @@ class Friend(models.Model):
         """Devuelve una representación legible del objeto"""
         return f"{self.id_server.username} es amigo de {self.id_recipe.username}"
 
+class Message(models.Model):
+    """Modelo que representa un mensaje entre 2 usuarios"""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    sender = models.ForeignKey(User, on_delete=models.CASCADE, related_name="messages_sent")
+    receiver = models.ForeignKey(User, on_delete=models.CASCADE, related_name="messages_received")
+    content = models.TextField()
+    date = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.sender.username} -> {self.receiver.username}: {self.content[:30]}"
+
