@@ -2,7 +2,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
-from .models import Profile
+from .models import Profile, Activity
 
 class RegistroForm(UserCreationForm):
     """Formulario de registro de nuevos usuarios con nombre, apellidos y correo"""
@@ -43,3 +43,11 @@ class LoginForm(AuthenticationForm):
     password = forms.CharField(
         widget=forms.PasswordInput(attrs={"placeholder": "Tu contraseña"})
     )
+
+class ActivityAdminForm(forms.ModelForm):
+    """Formulario personalizado para el admin que permite subir una imagen"""
+    archivo = forms.FileField(label="Imagen de la actividad", required=False)
+
+    class Meta:
+        model = Activity
+        fields = ["name", "description", "performance"]

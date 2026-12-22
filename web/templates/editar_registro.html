@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Editar {{ registro.id_activity.name }} - Fitness App{% endblock %}
+{% block subtitulo %}Editar Registro{% endblock %}
+
+{% block contenido %}
+    <h2>{{ registro.id_activity.name }}</h2>
+    <p class="subtitle">{{ registro.id_activity.description }}</p>
+
+    {% if registro.id_activity.contenido_base64 %}
+        <img src="data:{{ registro.id_activity.tipo_mime }};base64,{{ registro.id_activity.contenido_base64 }}" alt="{{ registro.id_activity.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
+    {% elif registro.id_activity.photo %}
+        <img src="{{ registro.id_activity.photo }}" alt="{{ registro.id_activity.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
+    {% endif %}
+
+    <form method="post" class="formulario">
+        {% csrf_token %}
+        <p>
+            <label>Fecha</label>
+            <input type="date" name="date" value="{{ registro.date|date:'Y-m-d' }}" required>
+        </p>
+
+        {% for campo in campos %}
+        <p>
+            <label>{{ campo.etiqueta }}</label>
+            <input type="number" step="any" name="{{ campo.clave }}" value="{{ campo.valor }}" min="0" required>
+        </p>
+        {% endfor %}
+
+        <button type="submit" class="btn-main">GUARDAR CAMBIOS</button>
+    </form>
+
+    <a href="{% url 'activity_list' %}" class="link">← Cancelar y volver</a>
+{% endblock %}

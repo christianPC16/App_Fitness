@@ -1,0 +1,305 @@
+/* ===== FONDO GENERAL ===== */
+body {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ===== CABECERA ===== */
+#header {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+}
+#header a, #branding h1 a {
+    color: #ccff00 !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+#site-name { color: #ccff00 !important; }
+
+/* ===== MIGAS DE PAN ===== */
+.breadcrumbs {
+    background-color: #0f172a !important;
+    color: #94a3b8 !important;
+}
+.breadcrumbs a { color: #ccff00 !important; }
+
+/* ===== MENÚ LATERAL ===== */
+#nav-sidebar {
+    background-color: #1e293b !important;
+    border-right: 1px solid rgba(255,255,255,0.1) !important;
+}
+#nav-sidebar a { color: #cbd5e1 !important; }
+#nav-sidebar a:hover { color: #ccff00 !important; }
+#nav-sidebar .current-model { background-color: rgba(204,255,0,0.1) !important; }
+#nav-sidebar .module caption, #nav-sidebar .module th {
+    background-color: #0f172a !important;
+    color: #ccff00 !important;
+}
+
+/* ===== TÍTULOS DE MÓDULOS ===== */
+.module h2, .module caption, .inline-group h2, .paginator {
+    background-color: #1e293b !important;
+    color: #ccff00 !important;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* ===== TABLA DE LISTADO ===== */
+#result_list {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    width: 100%;
+}
+#result_list th {
+    background-color: #1e293b !important;
+    color: #ccff00 !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+}
+#result_list td {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+#result_list td a { color: #ccff00 !important; text-decoration: none; }
+#result_list tr.row1 td { background-color: #0f172a !important; }
+#result_list tr.row2 td { background-color: #1e293b !important; }
+#result_list tr:hover td { background-color: rgba(204,255,0,0.1) !important; }
+
+/* ===== FILTROS ===== */
+#changelist-filter {
+    background-color: #1e293b !important;
+    border-radius: 8px;
+}
+#changelist-filter h2 {
+    background-color: #0f172a !important;
+    color: #ccff00 !important;
+}
+#changelist-filter li, #changelist-filter a { color: #cbd5e1 !important; }
+
+/* ===== BARRA DE ACCIONES ===== */
+.actions {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border-radius: 8px;
+    padding: 10px;
+}
+.actions select, .actions label { color: #f8fafc !important; }
+
+/* ===== INPUTS / SELECTS ===== */
+input, select, textarea {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    border: 1px solid #334155 !important;
+    border-radius: 6px !important;
+    padding: 8px !important;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: #ccff00 !important;
+    outline: none !important;
+}
+
+/* ===== BOTONES ===== */
+.submit-row input, button, input[type="submit"], .button {
+    background-color: #ccff00 !important;
+    color: #0f172a !important;
+    font-weight: bold !important;
+    border-radius: 6px !important;
+    padding: 10px 18px !important;
+    border: none !important;
+    text-transform: uppercase;
+}
+
+/* ===== MÓDULOS / CAJAS ===== */
+.module, .form-row, .object-tools a {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border-radius: 8px;
+}
+#content-related, .help, .quiet {
+    background-color: #1e293b !important;
+    color: #94a3b8 !important;
+}
+/* Arreglar el botón de mostrar/ocultar el menú lateral */
+#toggle-nav-sidebar {
+    background-color: #1e293b !important;
+    color: #ccff00 !important;
+    border: none !important;
+}
+
+/* Quitar el borde o sombra neón que pueda tener el menú */
+#nav-sidebar {
+    box-shadow: none !important;
+    border-right: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* El bloque del encabezado "WEB" del menú lateral */
+#nav-sidebar .module caption,
+#nav-sidebar .module th,
+#nav-sidebar .section {
+    background-color: #0f172a !important;
+    color: #ccff00 !important;
+}
+/* Arreglar los botones "+ Añadir" del menú lateral */
+#nav-sidebar .addlink {
+    background-color: #1e293b !important;
+    color: #ccff00 !important;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 600;
+}
+#nav-sidebar .addlink:hover {
+    background-color: #ccff00 !important;
+    color: #0f172a !important;
+}
+
+/* También la fila donde va el botón */
+#nav-sidebar tr {
+    background-color: #0f172a !important;
+}
+#nav-sidebar td, #nav-sidebar th {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+/* Hover de las filas de la tabla del admin */
+#result_list tr:hover td {
+    background-color: rgba(204, 255, 0, 0.12) !important;
+    color: #f8fafc !important;
+}
+
+/* Por si el hover está en la fila completa (clase selected o row1/row2) */
+#result_list tr.row1:hover td,
+#result_list tr.row2:hover td {
+    background-color: rgba(204, 255, 0, 0.12) !important;
+}
+
+/* Evitar que el checkbox o cualquier celda se ponga en blanco al pasar el ratón */
+#result_list td:hover {
+    background-color: rgba(204, 255, 0, 0.12) !important;
+}
+/* Anular el fondo blanco del hover en TODAS las filas y celdas de la tabla */
+#result_list tr:hover,
+#result_list tr:hover td,
+#result_list tr.row1:hover,
+#result_list tr.row2:hover,
+#result_list tr.row1:hover td,
+#result_list tr.row2:hover td,
+#result_list tr.selected:hover,
+#result_list tr.selected:hover td,
+#result_list td:hover,
+#result_list th:hover {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+}
+
+/* Que el texto de la descripción se vea blanco al pasar el ratón */
+#result_list tr:hover td a,
+#result_list tr:hover td p,
+#result_list tr:hover td span {
+    color: #f8fafc !important;
+}
+
+/* Opcional: borde/iluminación sutil en lugar de fondo blanco */
+#result_list tr:hover td {
+    border-bottom-color: #ccff00 !important;
+}
+/* ===== LOGIN DEL ADMIN ===== */
+body.login {
+    background-color: #0f172a !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+body.login #container {
+    background-color: #1e293b !important;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+body.login #header {
+    background-color: transparent !important;
+    border-bottom: none !important;
+    text-align: center;
+}
+
+body.login #content {
+    background-color: transparent !important;
+    padding: 20px !important;
+}
+
+body.login #nav-sidebar {
+    display: none !important;
+}
+
+body.login .submit-row {
+    background-color: transparent !important;
+}
+
+body.login input {
+    width: 100% !important;
+}
+
+body.login .submit-row input {
+    width: 100% !important;
+    background-color: #ccff00 !important;
+    color: #0f172a !important;
+    font-weight: bold;
+}
+/* ===== PORTADA DEL ADMIN (index) ===== */
+#content-main .module table,
+.dashboard .module table {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+
+#content-main .module th,
+.dashboard .module th,
+#content-main .module td,
+.dashboard .module td {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+/* Los enlaces de la tabla del index */
+#content-main .module td a,
+.dashboard .module td a {
+    color: #ccff00 !important;
+    text-decoration: none;
+}
+
+#content-main .module td a:hover,
+.dashboard .module td a:hover {
+    color: #ffffff !important;
+}
+
+/* Títulos de los módulos del index ("Autenticación y autorización", "Web") */
+.dashboard .module caption,
+#content-main .module caption {
+    background-color: #1e293b !important;
+    color: #ccff00 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Caja de "Acciones recientes" */
+#content-related {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border-radius: 8px;
+}
+#content-related h2, #content-related h3 {
+    color: #ccff00 !important;
+}
+#content-related a {
+    color: #ccff00 !important;
+}

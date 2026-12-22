@@ -29,6 +29,9 @@ ALLOWED_HOSTS = [".vercel.app", "localhost", "127.0.0.1"]
 # Application definition
 
 INSTALLED_APPS = [
+    # ⬇️ TUS APPS PROPIAS VAN AQUÍ (Si olvidas esto, se romperá la base de datos)
+        'web',
+    #APPS por defecto
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -36,8 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    # ⬇️ TUS APPS PROPIAS VAN AQUÍ (Si olvidas esto, se romperá la base de datos)
-    'web',
+    
 ]
 
 MIDDLEWARE = [
@@ -129,25 +131,51 @@ STATICFILES_DIRS = [
 ]
 
 #Configuración de logs
+EN_VERCEL = "VERCEL" in os.environ
+handlers = {
+    "consola": {
+        "class": "logging.StreamHandler",
+        "formatter": "simple",
+    }
+}
+if not EN_VERCEL:
+    LOG_DIR = BASE_DIR / "logs"
+    LOG_DIR.mkdir(exist_ok=True)
+    handlers["archivo"] = {
+        "class": "logging.FileHandler",
+        "filename": LOG_DIR / "app.log",
+        "formatter": "simple",
+    }
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {
-        "console": {
-            "level": "INFO",
-            "class": "logging.StreamHandler",
+    "formatters": {
+        "simple": {
+            "format": "[{asctime}] {levelname} - {message}",
+            "style": "{",
         },
     },
+    "handlers": handlers,
     "loggers": {
         "django": {
-            "handlers": ["console"],
+            "handlers": list(handlers.keys()),
             "level": "INFO",
             "propagate": True,
+        },
+        "django.request":{
+            "handlers": list(handlers.keys()),
+            "level": "WARNING",
+            "propagate": False,
+        },
+        "django.server":{
+            "handlers": list(handlers.keys()),
+            "level": "INFO",
+            "propagate": False,
         },
         "web": {
-            "handlers": ["console"],
+            "handlers": list(handlers.keys()),
             "level": "INFO",
             "propagate": True,
-        },
+        }
     },
 }

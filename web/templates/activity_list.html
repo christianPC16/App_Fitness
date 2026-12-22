@@ -22,6 +22,7 @@
                         {{ clave }}: {{ valor }}{% if not forloop.last %} | {% endif %}
                     {% endfor %}
                 </span>
+                <a href="{% url 'editar_registro' registro_id=reg.id %}" class="btn-nav" style="background-color: #ccff00; color: #0f172a; padding: 5px 12px; font-size: 12px;">EDITAR</a>
                 <a href="{% url 'borrar_registro' registro_id=reg.id %}" class="btn-nav" style="background-color: #ef4444; color: white; padding: 5px 12px; font-size: 12px;">BORRAR</a>
             </div>
         </li>

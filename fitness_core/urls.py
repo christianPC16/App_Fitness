@@ -21,6 +21,7 @@ urlpatterns = [
     path("actividades/registrar/", views.registrar_actividad, name="registrar_actividad"),
     path("actividades/registrar/<uuid:actividad_id>/", views.registrar_detalle, name="registrar_detalle"),
     path("actividades/registro/<uuid:registro_id>/borrar/", views.borrar_registro, name="borrar_registro"),
+    path("actividades/registro/<uuid:registro_id>/editar/", views.editar_registro, name="editar_registro"),
     path("perfil/", views.perfil_view, name="perfil"),
     path("perfil/editar/", views.editar_perfil, name="editar_perfil"),
     path("perfil/<int:user_id>/foto/", views.vista_foto_perfil, name="perfil_foto"),

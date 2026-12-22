@@ -12,7 +12,9 @@
         {% for act in actividades %}
         <li style="padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 12px; text-align: left;">
-                {% if act.photo %}
+                {% if act.contenido_base64 %}
+                    <img src="data:{{ act.tipo_mime }};base64,{{ act.contenido_base64 }}" alt="{{ act.name }}" style="width: 55px; height: 55px; object-fit: cover; border-radius: 8px;">
+                {% elif act.photo %}
                     <img src="{{ act.photo }}" alt="{{ act.name }}" style="width: 55px; height: 55px; object-fit: cover; border-radius: 8px;">
                 {% endif %}
                 <div>

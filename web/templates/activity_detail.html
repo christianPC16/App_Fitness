@@ -1,39 +1,33 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block titulo %}Registrar Actividad - Fitness App{% endblock %}
-{% block subtitulo %}Registrar Actividad{% endblock %}
+{% block titulo %}{{ actividad.name }} - Fitness App{% endblock %}
+{% block subtitulo %}Detalle de Actividad{% endblock %}
+{% block imagen_fondo %}https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop{% endblock %}
 
 {% block contenido %}
-    <h2>Registrar un entrenamiento</h2>
-    <p class="subtitle">Elige una actividad y anota tus datos.</p>
+    <h2 style="color: #ccff00; text-align: left;">{{ actividad.name }}</h2>
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
 
-    {% for tarjeta in tarjetas %}
-    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; margin-bottom: 20px; text-align: left;">
-        <h3 style="color: #ccff00; margin-bottom: 8px;">{{ tarjeta.actividad.name }}</h3>
-        <p style="color: #94a3b8; font-size: 14px; margin-bottom: 15px;">{{ tarjeta.actividad.description }}</p>
+    <p style="text-align: left; margin-bottom: 10px; color: #ccff00; font-size: 12px; text-transform: uppercase; font-weight: bold;">Descripción:</p>
+    <p style="text-align: left; color: #f8fafc; line-height: 1.6; margin-bottom: 20px;">{{ actividad.description }}</p>
 
-        <form method="post">
-            {% csrf_token %}
-            <!-- Campo oculto con el id de la actividad -->
-            <input type="hidden" name="id_activity" value="{{ tarjeta.actividad.id }}">
+    <p style="text-align: left; color: #94a3b8; font-size: 14px; margin-bottom: 25px;">
+        <strong>¿Es intensa?:</strong>
+        {% if actividad.es_intensa %}
+            🔥 Sí, ¡a tope!
+        {% else %}
+            😌 No, es suave.
+        {% endif %}
+    </p>
 
-            <p>
-                <label>Fecha</label>
-                <input type="date" name="date" required>
-            </p>
+    {% if actividad.contenido_base64 %}
+        <img src="data:{{ actividad.tipo_mime }};base64,{{ actividad.contenido_base64 }}" alt="{{ actividad.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
+    {% elif actividad.photo %}
+        <img src="{{ actividad.photo }}" alt="{{ actividad.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
+    {% else %}
+        <p style="color: #94a3b8; font-style: italic; margin-bottom: 20px;">Esta actividad no tiene foto.</p>
+    {% endif %}
 
-            {% for campo in tarjeta.campos %}
-            <p>
-                <label>{{ campo.etiqueta }}</label>
-                <input type="number" step="any" name="{{ campo.clave }}">
-            </p>
-            {% endfor %}
-
-            <button type="submit" class="btn-main">REGISTRAR</button>
-        </form>
-    </div>
-    {% endfor %}
-
-    <a href="{% url 'dashboard' %}" class="link">Cancelar y volver</a>
+    <a href="{% url 'activity_list' %}" class="btn-main" style="text-decoration: none; display: block; max-width: 250px; margin: 0 auto;">VOLVER A LA LISTA</a>
 {% endblock %}

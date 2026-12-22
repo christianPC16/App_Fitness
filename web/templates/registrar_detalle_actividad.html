@@ -8,13 +8,14 @@
     <h2>{{ actividad.name }}</h2>
     <p class="subtitle">{{ actividad.description }}</p>
 
-    {% if actividad.photo %}
+    {% if actividad.contenido_base64 %}
+        <img src="data:{{ actividad.tipo_mime }};base64,{{ actividad.contenido_base64 }}" alt="{{ actividad.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
+    {% elif actividad.photo %}
         <img src="{{ actividad.photo }}" alt="{{ actividad.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
     {% endif %}
 
     <form method="post" class="formulario">
         {% csrf_token %}
-
         <p>
             <label>Fecha</label>
             <input type="date" name="date" required>

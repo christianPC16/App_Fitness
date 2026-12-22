@@ -272,6 +272,42 @@ def borrar_registro(request, registro_id):
     return render(request, "confirmar_borrado.html", contexto)
 
 @login_required
+def editar_registro(request, registro_id):
+    """Vista para editar un registro de actividad del usuario"""
+    registro = get_object_or_404(Calendar, id=registro_id, id_user=request.user)
+    if request.method == "POST":
+        fecha = request.POST.get("date")
+        if fecha:
+            registro.date = fecha
+            meta = {}
+            for clave, valor in request.POST.items():
+                if clave not in ["csrfmiddlewaretoken", "date"]:
+                    meta[clave] = valor
+            registro.meta = meta
+            registro.save()
+            logger.info(f"{request.user.username} editó el registro {registro.id}")
+            return redirect("activity_list")
+    campos = []
+    for clave, etiqueta in (registro.id_activity.performance or {}).items():
+        campos.append({
+            "clave": clave,
+            "etiqueta": etiqueta,
+            "valor": registro.meta.get(clave, ""),
+        })
+    try:
+        perfil = Profile.objects.get(user=request.user)
+    except Profile.DoesNotExist:
+        perfil = None
+
+    contexto = {
+        "registro": registro,
+        "campos": campos,
+        "perfil": perfil,
+        "total_notificaciones": Notification.objects.filter(id_user=request.user).count(),
+    }
+    return render(request, "editar_registro.html", contexto)
+
+@login_required
 def amigos_view(request):
     """Vista para ver y añadir amigos"""
     amigos = Friend.objects.filter(
