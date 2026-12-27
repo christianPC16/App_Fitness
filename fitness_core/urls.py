@@ -27,6 +27,7 @@ urlpatterns = [
     path("perfil/<int:user_id>/foto/", views.vista_foto_perfil, name="perfil_foto"),
     path("notificaciones/", views.notificaciones_view, name="notificaciones"),
     path("notificaciones/<uuid:notification_id>/leer/", views.marcar_leida, name="marcar_leida"),
+    path("notificaciones/<uuid:notification_id>/chat/<str:username>/", views.ir_al_chat, name="ir_al_chat"),
     path("amigos/", views.amigos_view, name="amigos"),
     path("amigos/<int:user_id>/añadir/", views.añadir_amigo, name="añadir_amigo"),
     path("amigos/<uuid:amigo_id>/aceptar/", views.aceptar_amigo, name="aceptar_amigo"),

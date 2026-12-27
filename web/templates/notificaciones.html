@@ -15,10 +15,18 @@
                 <strong>🔔 {{ noti.type }}</strong>
                 <div style="color: #94a3b8; font-size: 13px;">{{ noti.date }}</div>
             </div>
-            <form method="post" action="{% url 'marcar_leida' notification_id=noti.id %}">
-                {% csrf_token %}
-                <button type="submit" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px; border: none; cursor: pointer;">MARCAR LEÍDA</button>
-            </form>
+            <div style="display: flex; gap: 8px;">
+                {% if "Nuevo mensaje de " in noti.type %}
+                    <form method="post" action="{% url 'ir_al_chat' notification_id=noti.id username=noti.type|cut:'Nuevo mensaje de ' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px; border: none; cursor: pointer;">IR AL CHAT</button>
+                    </form>
+                {% endif %}
+                <form method="post" action="{% url 'marcar_leida' notification_id=noti.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px; border: none; cursor: pointer;">MARCAR LEÍDA</button>
+                </form>
+            </div>
         </li>
         {% empty %}
         <li style="color: #94a3b8; font-style: italic;">No tienes notificaciones.</li>

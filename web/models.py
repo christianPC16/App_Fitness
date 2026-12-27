@@ -41,7 +41,7 @@ class Activity(models.Model):
     tipo_mime = models.CharField(max_length=100, blank=True)
 
     @property
-    def descripcion_larga(self):
+    def es_intensa(self):
         """Propiedad dinámica que indica si la descripcion es larga (>50 carac)"""
         return len(self.description) > 50
 
@@ -88,5 +88,6 @@ class Message(models.Model):
     date = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
+        """Devuelve una representación legible del objeto"""
         return f"{self.sender.username} -> {self.receiver.username}: {self.content[:30]}"
 

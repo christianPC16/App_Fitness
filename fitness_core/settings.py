@@ -169,7 +169,7 @@ LOGGING = {
         },
         "django.server":{
             "handlers": list(handlers.keys()),
-            "level": "INFO",
+            "level": "WARNING",
             "propagate": False,
         },
         "web": {

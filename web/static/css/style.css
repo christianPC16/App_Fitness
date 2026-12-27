@@ -358,3 +358,32 @@ select:focus {
     background-color: rgba(15, 23, 42, 0.8);
     box-shadow: 0 0 0 4px rgba(204, 255, 0, 0.1);
 }
+/* Estilos para los errores y avisos de validación de los formularios */
+.errorlist {
+    list-style: none !important;
+    padding: 10px 15px !important;
+    margin: 8px 0 15px 0 !important;
+    background-color: rgba(239, 68, 68, 0.12) !important;
+    border-left: 4px solid #ef4444 !important;
+    border-radius: 6px !important;
+    color: #fca5a5 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    text-align: left !important;
+}
+
+.errorlist li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Quitar el punto de la lista */
+.errorlist li::marker {
+    display: none !important;
+    content: "" !important;
+}
+.formulario .errorlist,
+form .errorlist {
+    background-color: rgba(239, 68, 68, 0.12) !important;
+    border-left: 4px solid #ef4444 !important;
+}

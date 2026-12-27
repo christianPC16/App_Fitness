@@ -1,7 +1,7 @@
 """Configuración del panel de administración de Django para la app web"""
 import base64
 from django.contrib import admin
-from .models import Profile, Notification, Activity, Calendar, Friend
+from .models import Profile, Notification, Activity, Calendar, Friend, Message
 from .forms import ActivityAdminForm
 
 class BaseAdmin(admin.ModelAdmin):
@@ -34,6 +34,7 @@ admin.site.register(Profile, BaseAdmin)
 admin.site.register(Notification, BaseAdmin)
 admin.site.register(Calendar, BaseAdmin)
 admin.site.register(Friend, BaseAdmin)
+admin.site.register(Message, BaseAdmin)
 
 #Titulos personalizados del admin
 admin.site.site_header = "Administración de Fitness Core"

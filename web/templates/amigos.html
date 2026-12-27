@@ -43,19 +43,15 @@
 
     <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
 
-    <!-- AMIGOS ACEPTADOS -->
+    <!-- AMIGOS ACEPTADOS (SOLO EL NOMBRE DEL AMIGO) -->
     <h3 style="color: #ccff00; font-size: 14px; text-transform: uppercase;">Amigos actuales</h3>
     <ul style="list-style: none; padding: 0;">
         {% for amigo in amigos %}
         <li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
-            <span style="color: #f8fafc;">👥 {{ amigo.id_server.username }} ↔ {{ amigo.id_recipe.username }}</span>
+            <span style="color: #f8fafc;">👤 {{ amigo.usuario.username }}</span>
             <div style="display: flex; gap: 8px;">
-                {% if amigo.id_server == user %}
-                    <a href="{% url 'chat_amigo' user_id=amigo.id_recipe.id %}" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px;">CHAT</a>
-                {% else %}
-                    <a href="{% url 'chat_amigo' user_id=amigo.id_server.id %}" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px;">CHAT</a>
-                {% endif %}
-                <a href="{% url 'borrar_amigo' amigo_id=amigo.id %}" class="btn-nav" style="background-color: #ef4444; color: white; padding: 5px 12px; font-size: 12px;">BORRAR</a>
+                <a href="{% url 'chat_amigo' user_id=amigo.usuario.id %}" class="btn-nav btn-nav-primary" style="padding: 5px 12px; font-size: 12px;">CHAT</a>
+                <a href="{% url 'borrar_amigo' amigo_id=amigo.relacion_id %}" class="btn-nav" style="background-color: #ef4444; color: white; padding: 5px 12px; font-size: 12px;">BORRAR</a>
             </div>
         </li>
         {% empty %}

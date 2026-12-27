@@ -12,6 +12,7 @@ from django.contrib.auth.models import Group, User
 from datetime import date
 from .models import Activity, Profile, Notification, Calendar, Friend, Message
 from .forms import RegistroForm, ProfileForm, MessageForm
+from .patrones import CalculadoraCardio, CalculadoraFuerza
 
 
 logger = logging.getLogger(__name__)
@@ -63,17 +64,30 @@ def vista_lista_actividades(request):
 
 @login_required
 def vista_detalle_actividad(request, pk):
-    """Vista de detalle de una actividad"""
+    """Vista de detalle de una actividad con calculo de rendimiento"""
     actividad = get_object_or_404(Activity, pk=pk)
+    #Buscar registros del usuario para esta actividad
+    registros = Calendar.objects.filter(id_user=request.user, id_activity=actividad)
+
+    #Calcular rendimiento de los ultimos registros
+    resumenes = []
+    for reg in registros:
+        if "distancia" in reg.meta:
+            calc = CalculadoraCardio()
+        else:
+            calc = CalculadoraFuerza()
+        resumenes.append(calc.calcular(reg))
     try:
         perfil = Profile.objects.get(user=request.user)
     except Profile.DoesNotExist:
         perfil = None
+
     total_notificaciones = Notification.objects.filter(id_user=request.user).count()
     contexto = {
         "perfil": perfil,
         "total_notificaciones": total_notificaciones,
         "actividad": actividad,
+        "resumenes": resumenes,
     }
     return render(request, "activity_detail.html", contexto)
 
@@ -121,7 +135,7 @@ def dashboard(request):
     }
     try:
         if not registros.exists():
-            raise NoHayActividadesError("Aún no hasy actividades registradas en tu cuenta.")
+            raise NoHayActividadesError("Aún no hay actividades registradas en tu cuenta.")
         return render(request, "dashboard.html", contexto)
     except NoHayActividadesError as e:
         contexto["error"] = str(e)
@@ -310,16 +324,23 @@ def editar_registro(request, registro_id):
 @login_required
 def amigos_view(request):
     """Vista para ver y añadir amigos"""
-    amigos = Friend.objects.filter(
+    amigos_relaciones = Friend.objects.filter(
         (Q(id_server=request.user) | Q(id_recipe=request.user)) & Q(estado="aceptada")
     )
+    amigos = []
+    for rel in amigos_relaciones:
+        otro = rel.id_recipe if rel.id_server == request.user else rel.id_server
+        amigos.append({"usuario": otro, "relacion_id": rel.id})
     solicitudes_pendientes = Friend.objects.filter(id_recipe=request.user, estado="pendiente")
     solicitudes_enviadas = Friend.objects.filter(id_server=request.user, estado="pendiente")
     #Lista de todos los usuarios excepto el propio y los que ya son amigos
     ids_amigos = set()
-    for a in amigos:
+    for a in amigos_relaciones:
         ids_amigos.add(a.id_server_id)
         ids_amigos.add(a.id_recipe_id)
+    for e in solicitudes_enviadas:
+        ids_amigos.add(e.id_server_id)
+        ids_amigos.add(e.id_recipe_id)
     for s in solicitudes_pendientes:
         ids_amigos.add(s.id_server_id)
         ids_amigos.add(s.id_recipe_id)
@@ -455,6 +476,15 @@ def chat_amigo(request, user_id):
         "total_notificaciones": Notification.objects.filter(id_user=request.user).count(),
     }
     return render(request, "chat.html", contexto)
+
+@login_required
+def ir_al_chat(request, notification_id, username):
+    """Borra la notificacion y redirige al chat con el usuario"""
+    notificacion = get_object_or_404(Notification, id=notification_id, id_user=request.user)
+    amigo = get_object_or_404(User, username=username)
+    if request.method == "POST":
+        notificacion.delete()
+    return redirect("chat_amigo", user_id=amigo.id)
 
 @receiver(user_login_failed)
 def log_login_fallido(sender, credentials, request, **kwargs):

@@ -8,32 +8,44 @@
     <h2>{{ actividad.name }}</h2>
     <p class="subtitle">{{ actividad.description }}</p>
 
-    {% if actividad.contenido_base64 %}
-        <img src="data:{{ actividad.tipo_mime }};base64,{{ actividad.contenido_base64 }}" alt="{{ actividad.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
-    {% elif actividad.photo %}
-        <img src="{{ actividad.photo }}" alt="{{ actividad.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
-    {% endif %}
+    <div style="display: flex; gap: 30px; align-items: flex-start; flex-wrap: wrap; text-align: left;">
 
-    <form method="post" class="formulario">
-        {% csrf_token %}
-        <p>
-            <label>Fecha</label>
-            <input type="date" name="date" required>
-        </p>
-
-        {% for campo in campos %}
-        <p>
-            <label>{{ campo.etiqueta }}</label>
-            {% if campo.clave == "tiempo" %}
-                <input type="number" step="any" name="{{ campo.clave }}" min="0" max="600" required>
+        <!-- COLUMNA IZQUIERDA: IMAGEN -->
+        <div style="flex: 1 1 300px; max-width: 400px;">
+            {% if actividad.contenido_base64 %}
+                <img src="data:{{ actividad.tipo_mime }};base64,{{ actividad.contenido_base64 }}" alt="{{ actividad.name }}" style="width: 100%; border-radius: 12px; display: block;">
+            {% elif actividad.photo %}
+                <img src="{{ actividad.photo }}" alt="{{ actividad.name }}" style="width: 100%; border-radius: 12px; display: block;">
             {% else %}
-                <input type="number" step="any" name="{{ campo.clave }}" min="0" required>
+                <p style="color: #94a3b8; font-style: italic;">Esta actividad no tiene foto.</p>
             {% endif %}
-        </p>
-        {% endfor %}
+        </div>
 
-        <button type="submit" class="btn-main">GUARDAR REGISTRO</button>
-    </form>
+        <!-- COLUMNA DERECHA: FORMULARIO -->
+        <div style="flex: 1 1 300px;">
+            <form method="post" class="formulario">
+                {% csrf_token %}
+                <p>
+                    <label>Fecha</label>
+                    <input type="date" name="date" required>
+                </p>
 
-    <a href="{% url 'registrar_actividad' %}" class="link">← Volver a la lista</a>
+                {% for campo in campos %}
+                <p>
+                    <label>{{ campo.etiqueta }}</label>
+                    {% if campo.clave == "tiempo" %}
+                        <input type="number" step="any" name="{{ campo.clave }}" min="0" max="600" required>
+                    {% else %}
+                        <input type="number" step="any" name="{{ campo.clave }}" min="0" required>
+                    {% endif %}
+                </p>
+                {% endfor %}
+
+                <button type="submit" class="btn-main">GUARDAR REGISTRO</button>
+            </form>
+
+            <a href="{% url 'registrar_actividad' %}" class="link">← Volver a la lista</a>
+        </div>
+
+    </div>
 {% endblock %}

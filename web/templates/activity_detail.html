@@ -29,5 +29,16 @@
         <p style="color: #94a3b8; font-style: italic; margin-bottom: 20px;">Esta actividad no tiene foto.</p>
     {% endif %}
 
+    <!-- BLOQUE DE RENDIMIENTO CALCULADO (POO: Herencia y Polimorfismo) -->
+    {% if resumenes %}
+        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+        <p style="text-align: left; color: #ccff00; font-size: 12px; text-transform: uppercase; font-weight: bold;">Rendimiento calculado:</p>
+        <ul style="list-style: none; padding: 0; text-align: left; color: #f8fafc;">
+            {% for r in resumenes %}
+                <li style="margin-bottom: 8px;">• {{ r }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
     <a href="{% url 'activity_list' %}" class="btn-main" style="text-decoration: none; display: block; max-width: 250px; margin: 0 auto;">VOLVER A LA LISTA</a>
 {% endblock %}
